@@ -15,6 +15,7 @@ function enableInspection(calendar) {
   const controls = calendar.querySelector(".inspect");
   const [back, forward] = controls.querySelectorAll("button");
   const output = controls.querySelector("output");
+  slider.setAttribute("aria-valuetext", days[slider.valueAsNumber].dataset.detail);
   slider.hidden = false;
   function show() {
     controls.hidden = false;
@@ -60,7 +61,7 @@ function recordedDay(day, table, label) {
   });
   if (times.length && clocks.length) time.append(", ");
   time.append(clocks.join(", "));
-  if (clocks.length) note(time, t("ui.source_time"));
+  if (clocks.length) time.append("*");
   const weight = t("weight", {value:decimal.format(day.weight_kg)});
   cell(row, weight);
   cell(row, day.qualifying_records).dataset.label = t("history.count");
@@ -75,6 +76,7 @@ async function drawHistory(panel) {
   const calendar = fragment.querySelector(".calendar");
   const track = calendar.querySelector(".track");
   const slider = track.querySelector("input");
+  slider.setAttribute("aria-label", panel.dataset.label);
   const url = new URL(history, document.baseURI);
   url.searchParams.set("from", start);
   const response = await fetch(url, {
@@ -106,7 +108,10 @@ async function drawHistory(panel) {
   track.prepend(bars);
   if (!data.records.some(day => day.revised)) calendar.querySelector(".legend .revised").parentElement.remove();
   const details = panel.querySelector(".records");
-  if (events.size) details.append(fragment.querySelector("table"));
+  if (events.size) {
+    if (data.records.some(day => day.source_clocks_without_zone.length)) note(details, t("ui.clock_note"));
+    details.append(fragment.querySelector("table"));
+  }
   panel.insertBefore(calendar, details);
   enableInspection(calendar);
   calendar.hidden = false;

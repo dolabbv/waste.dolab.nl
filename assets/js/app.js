@@ -51,8 +51,8 @@ function updateDates(now, stale) {
   }
   for (const el of document.querySelectorAll("[data-estimate]")) {
     const reason = estimate(today, el.dataset.through, stale, el.dataset.wide === "1");
-    el.querySelector("b").textContent = reason ? t("ui.unknown") : el.dataset.estimate;
-    el.querySelector("small").textContent = reason || t("ui.estimated");
+    el.querySelector("b").textContent = reason ? t("estimate.unavailable") : el.dataset.estimate;
+    el.querySelector("small").textContent = reason || t(today >= el.dataset.from ? "estimate.active" : "ui.estimated");
     const original = el.parentElement.querySelector("[data-original]");
     if (original) original.hidden = !reason;
   }

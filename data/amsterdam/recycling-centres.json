@@ -1,0 +1,57 @@
+{
+  "reviewed": "2026-12-21",
+  "source": "https://www.amsterdam.nl/recyclepunt-voor-bewoners",
+  "timezone": "Europe/Amsterdam",
+  "monday_saturday": "08:00–17:00",
+  "exceptions": {
+    "2026-12-24": "08:00–16:00",
+    "2026-12-25": null,
+    "2026-12-26": null,
+    "2026-12-31": "08:00–16:00",
+    "2027-01-01": null
+  },
+  "centres": {
+    "rozenburglaan": {
+      "address": "Rozenburglaan 1",
+      "latitude": 52.33884754,
+      "longitude": 4.9378266,
+      "sunday": null
+    },
+    "mariebaronlaan": {
+      "address": "Marie Baronlaan 13",
+      "latitude": 52.36989997,
+      "longitude": 4.97198956,
+      "sunday": null
+    },
+    "toetsenbordweg": {
+      "address": "Toetsenbordweg 41",
+      "latitude": 52.41306074,
+      "longitude": 4.86963294,
+      "sunday": "10:00–16:00"
+    },
+    "seineweg": {
+      "address": "Seineweg 1",
+      "latitude": 52.38620352,
+      "longitude": 4.82045217,
+      "sunday": null
+    },
+    "henksneevlietweg": {
+      "address": "Henk Sneevlietweg 22",
+      "latitude": 52.34335754,
+      "longitude": 4.83347285,
+      "sunday": "10:00–16:00"
+    },
+    "meerkerkdreef": {
+      "address": "Meerkerkdreef 31",
+      "latitude": 52.30252049,
+      "longitude": 4.97786708,
+      "sunday": "10:00–16:00"
+    },
+    "nijverheidslaan": {
+      "address": "Nijverheidslaan 1, Weesp",
+      "latitude": 52.31190792,
+      "longitude": 5.0485778,
+      "sunday": null
+    }
+  }
+}
