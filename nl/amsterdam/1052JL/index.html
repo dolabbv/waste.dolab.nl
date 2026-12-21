@@ -6,19 +6,20 @@
 <!doctype html>
 <html lang="nl" data-format="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afvalinzameling voor 1052 JL in Amsterdam · Waste Status Amsterdam</title><meta name="description" content="Afvalinzameling voor 1052 JL in Amsterdam · Vind containers, bekijk recente inzamelingen en zie wanneer je grof afval buiten mag zetten.">
-<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://waste.dolab.nl/nl/amsterdam/1052JL/">
 <link rel="alternate" hreflang="en" href="https://waste.dolab.nl/en/amsterdam/1052JL/"><link rel="alternate" hreflang="nl" href="https://waste.dolab.nl/nl/amsterdam/1052JL/"><link rel="alternate" hreflang="x-default" href="https://waste.dolab.nl/en/amsterdam/1052JL/">
-<link rel="stylesheet" href="../../../assets/styles.css?v=6a5125d6373c">
-<script type="application/json" id="messages">{"ago": {"one": "{count} dag geleden", "other": "{count} dagen geleden"}, "estimate.expired": {"one": "Vorige schatting liep {count} dag geleden af", "other": "Vorige schatting liep {count} dagen geleden af"}, "fresh.current": "Gegevens actueel", "fresh.delayed": "Update vertraagd", "fresh.stale": "Gegevens mogelijk verouderd", "fresh.unknown": "Actualiteit onbekend", "phase.active": "Aanbiedperiode loopt", "phase.check": "Controleer het actuele schema. {phase}", "phase.expired": "Periode voorbij. Geen latere datum beschikbaar.", "phase.today": "Vandaag", "phase.upcoming": "Binnenkort", "search.empty": "Vul je postcode in.", "search.invalid": "Vul vier cijfers en twee letters in.", "search.label": "Postcode", "search.loading": "Zoeken\u2026", "search.noscript": "Schakel JavaScript in om op postcode te zoeken.", "search.open": "Bekijk de inzameling voor {code} \u2192", "search.other": "Deze postcode ligt in een andere stad. Bekijk de inzameling voor {code}.", "search.submit": "Zoeken", "search.unavailable": "Zoeken op postcode lukt nu niet. Probeer het opnieuw.", "search.unsupported": "Deze postcode is nog niet beschikbaar.", "ui.data_may_be_outdated": "Gegevens mogelijk verouderd", "ui.estimate_too_broad": "Schatting te ruim", "ui.estimated": "Geschat", "ui.today": "Vandaag", "ui.unknown": "Onbekend"}</script>
-<script defer src="../../../assets/locale.js?v=6a5125d6373c"></script><script defer src="../../../assets/app.js?v=6a5125d6373c"></script>
+<link rel="stylesheet" href="../../../assets/css/styles.css?v=c3598bb0af85">
+<link rel="preload" href="../../../locales/nl.json?v=c3598bb0af85" as="fetch" crossorigin id="messages">
+<script defer src="../../../assets/js/locale.js?v=c3598bb0af85"></script><script defer src="../../../assets/js/app.js?v=c3598bb0af85"></script>
+<script defer src="../../../assets/js/dashboard.js?v=c3598bb0af85"></script>
 
 <!-- 100% privacy-first analytics -->
 <script data-detect-404="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 
 </head>
 <body><header><nav aria-label="Hoofdnavigatie">
-<a class="brand" aria-label="Waste Status Amsterdam" href="../../../nl/amsterdam/"><span class="logo"><img src="../../../assets/ws-amsterdam.svg" alt=""></span><span>Waste Status<small>Amsterdam</small></span></a>
+<a class="brand" aria-label="Waste Status Amsterdam" href="../../../nl/amsterdam/"><span class="logo"><img src="../../../assets/brand/ws-amsterdam.svg" alt=""></span><span>Waste Status<small>Amsterdam</small></span></a>
 
 <a href="../../../nl/about/">Over</a>
 <div class="language-switch" translate="no">
@@ -34,6 +35,7 @@
 </div>
 </nav></header>
 <main>
+<p hidden role="alert" id="catalog-error">Geschiedenis niet beschikbaar. Laad de pagina opnieuw.</p>
 
 <nav class="crumbs" aria-label="Kruimelpad"><a href="../../../nl/">Home</a> / <a href="../../../nl/amsterdam/">Amsterdam</a> / <span aria-current="page">1052 JL</span><a href="../../../nl/amsterdam/#code">Andere postcode</a></nav>
 <div class="intro">
@@ -41,7 +43,7 @@
   <div class="stamp">
     <strong role="status" id="freshness" data-delay="30" data-stale="54"></strong>
     
-    <div>Bijgewerkt <time id="sync" datetime="2026-12-21T11:46:22.399314+01:00">21 dec 2026 · 11:46 CET</time></div>
+    <div>Bijgewerkt <time id="sync" datetime="2026-12-21T14:56:43.369307+01:00">21 dec 2026 · 14:56 CET</time></div>
     <div>Laatste gemeentelijke registratie · 20 dec 2026
       </div>
   </div>
@@ -370,6 +372,33 @@
 
 </div></section>
 
+
+<template id="timeline">
+<div class="calendar" hidden>
+  <div class="axis" aria-hidden="true">
+    <span style="left:0">23 sep</span>
+    
+    <span style="left:24.444444444444443%">okt</span>
+    
+    <span style="left:58.888888888888886%">nov</span>
+    
+    <span style="left:100%">21 dec</span>
+  </div>
+  <div class="track" style="--count:90">
+    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
+  </div>
+  <small class="legend">
+    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
+    <span><i aria-hidden="true"></i>Geen registratie</span>
+    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
+    <span><i class="revised" aria-hidden="true"></i>Gecorrigeerd</span>
+  </small>
+  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
+</div>
+<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
+<tbody></tbody></table>
+</template>
+
 <section id="rest"><h2>Restafval</h2>
 
 
@@ -408,116 +437,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 okt 2026 · 325 kg · 1 weging
+<div data-history="../../../data/amsterdam/clusters/71/716db770f3d956c4.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="10">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (10)</summary>
 
- · 06:47:28 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="31 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 nov 2026 · 955 kg · 2 wegingen
+</details></div>
 
- · 07:01:41, 07:04:08 (brontijd)" class="hit boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · 130 kg · 2 wegingen
-
- · 10:19:37, 10:20:45 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · 585 kg · 2 wegingen
-
- · 07:36:57, 07:38:02 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="23 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 nov 2026 · 220 kg · 1 weging
-
- · 06:02:36 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="25 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · 985 kg · 2 wegingen
-
- · 07:31:17, 07:32:31 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 dec 2026 · 250 kg · 1 weging
-
- · 08:55:24 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="7 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 dec 2026 · 110 kg · 1 weging
-
- · 07:32:09 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="9 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · 520 kg · 2 wegingen
-
- · 09:08:03, 09:09:00 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 dec 2026 · 270 kg · 2 wegingen
-
- · 07:33:55, 07:34:51 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (10)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>15 dec 2026</td>
-<td>
-07:33:55, 07:34:51<small>brontijd</small></td>
-<td>270 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>12 dec 2026</td>
-<td>
-09:08:03, 09:09:00<small>brontijd</small></td>
-<td>520 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>8 dec 2026</td>
-<td>
-07:32:09<small>brontijd</small></td>
-<td>110 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>6 dec 2026</td>
-<td>
-08:55:24<small>brontijd</small></td>
-<td>250 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 nov 2026</td>
-<td>
-07:31:17, 07:32:31<small>brontijd</small></td>
-<td>985 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>24 nov 2026</td>
-<td>
-06:02:36<small>brontijd</small></td>
-<td>220 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>22 nov 2026</td>
-<td>
-07:36:57, 07:38:02<small>brontijd</small></td>
-<td>585 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>3 nov 2026</td>
-<td>
-10:19:37, 10:20:45<small>brontijd</small></td>
-<td>130 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>1 nov 2026</td>
-<td>
-07:01:41, 07:04:08<small>brontijd</small></td>
-<td>955 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>3 okt 2026</td>
-<td>
-06:47:28<small>brontijd</small></td>
-<td>325 kg</td>
-<td data-label="Wegingen">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-e08fe5a85aaa5a1c" tabindex="-1">
 <h3>Van Oldenbarneveldtstraat 18</h3>
@@ -551,148 +477,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · 335 kg · 1 weging
+<div data-history="../../../data/amsterdam/clusters/e0/e08fe5a85aaa5a1c.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="14">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (14)</summary>
 
- · 08:32:57 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 okt 2026 · 220 kg · 1 weging
+</details></div>
 
- · 07:13:28 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 okt 2026 · 180 kg · 1 weging
-
- · 05:38:12 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 okt 2026 · 150 kg · 1 weging
-
- · 05:51:26 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="30 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="31 okt 2026 · 210 kg · 1 weging
-
- · 11:25:13 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="1 nov 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · 410 kg · 1 weging
-
- · 09:43:58 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 nov 2026 · 160 kg · 1 weging
-
- · 06:38:19 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · 310 kg · 1 weging
-
- · 11:56:11 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="9 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · 150 kg · 1 weging
-
- · 12:08:47 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="12 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 nov 2026 · 440 kg · 1 weging
-
- · 06:53:00 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="18 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · 335 kg · 1 weging
-
- · 07:53:30 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="23 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · 185 kg · 1 weging
-
- · 08:08:41 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 dec 2026 · 170 kg · 1 weging
-
- · 12:04:14 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="5 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · 195 kg · 1 weging
-
- · 08:24:48 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (14)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>12 dec 2026</td>
-<td>
-08:24:48<small>brontijd</small></td>
-<td>195 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>4 dec 2026</td>
-<td>
-12:04:14<small>brontijd</small></td>
-<td>170 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 nov 2026</td>
-<td>
-08:08:41<small>brontijd</small></td>
-<td>185 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>22 nov 2026</td>
-<td>
-07:53:30<small>brontijd</small></td>
-<td>335 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>17 nov 2026</td>
-<td>
-06:53:00<small>brontijd</small></td>
-<td>440 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>11 nov 2026</td>
-<td>
-12:08:47<small>brontijd</small></td>
-<td>150 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>8 nov 2026</td>
-<td>
-11:56:11<small>brontijd</small></td>
-<td>310 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>5 nov 2026</td>
-<td>
-06:38:19<small>brontijd</small></td>
-<td>160 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>3 nov 2026</td>
-<td>
-09:43:58<small>brontijd</small></td>
-<td>410 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>31 okt 2026</td>
-<td>
-11:25:13<small>brontijd</small></td>
-<td>210 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>29 okt 2026</td>
-<td>
-05:51:26<small>brontijd</small></td>
-<td>150 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>15 okt 2026</td>
-<td>
-05:38:12<small>brontijd</small></td>
-<td>180 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>3 okt 2026</td>
-<td>
-07:13:28<small>brontijd</small></td>
-<td>220 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>26 sep 2026</td>
-<td>
-08:32:57<small>brontijd</small></td>
-<td>335 kg</td>
-<td data-label="Wegingen">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 <section id="papier"><h2>Papier &amp; karton</h2>
@@ -734,260 +525,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · 85 kg · 1 weging
+<div data-history="../../../data/amsterdam/clusters/ed/edda1a97d83c54cc.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="28">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (28)</summary>
 
- · 07:14:33 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · 65 kg · 1 weging
+</details></div>
 
- · 06:49:05 (brontijd)" class="hit boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 okt 2026 · 165 kg · 1 weging
-
- · 07:48:13 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · 150 kg · 1 weging
-
- · 06:26:24 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 okt 2026 · 95 kg · 1 weging
-
- · 08:48:33 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="15 okt 2026 · 105 kg · 1 weging
-
- · 06:39:46 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · 65 kg · 1 weging
-
- · 07:02:24 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · 80 kg · 1 weging
-
- · 07:00:00 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="22 okt 2026 · 30 kg · 1 weging
-
- · 07:13:53 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · 125 kg · 1 weging
-
- · 08:00:30 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="31 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 nov 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 nov 2026 · 135 kg · 1 weging
-
- · 08:07:14 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="5 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 nov 2026 · 165 kg · 1 weging
-
- · 11:49:44 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · 125 kg · 1 weging
-
- · 08:04:28 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="12 nov 2026 · 35 kg · 1 weging
-
- · 08:50:08 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · 120 kg · 1 weging
-
- · 08:19:35 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · 120 kg · 1 weging
-
- · 07:15:58 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="17 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 nov 2026 · 150 kg · 1 weging
-
- · 08:08:42 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 nov 2026 · 110 kg · 1 weging
-
- · 07:21:00 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="24 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 nov 2026 · 105 kg · 1 weging
-
- · 08:12:34 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · 180 kg · 1 weging
-
- · 08:08:08 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · 85 kg · 1 weging
-
- · 08:31:56 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · 170 kg · 1 weging
-
- · 09:46:58 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="3 dec 2026 · 55 kg · 1 weging
-
- · 09:04:38 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 dec 2026 · 120 kg · 1 weging
-
- · 09:13:22 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="6 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 dec 2026 · 105 kg · 1 weging
-
- · 08:07:39 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="10 dec 2026 · 85 kg · 1 weging
-
- · 08:08:14 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · 125 kg · 1 weging
-
- · 09:19:16 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · 100 kg · 1 weging
-
- · 08:26:42 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="15 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (28)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>14 dec 2026</td>
-<td>
-08:26:42<small>brontijd</small></td>
-<td>100 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>12 dec 2026</td>
-<td>
-09:19:16<small>brontijd</small></td>
-<td>125 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>10 dec 2026</td>
-<td>
-08:08:14<small>brontijd</small></td>
-<td>85 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>9 dec 2026</td>
-<td>
-08:07:39<small>brontijd</small></td>
-<td>105 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>5 dec 2026</td>
-<td>
-09:13:22<small>brontijd</small></td>
-<td>120 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>3 dec 2026</td>
-<td>
-09:04:38<small>brontijd</small></td>
-<td>55 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>2 dec 2026</td>
-<td>
-09:46:58<small>brontijd</small></td>
-<td>170 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>30 nov 2026</td>
-<td>
-08:31:56<small>brontijd</small></td>
-<td>85 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 nov 2026</td>
-<td>
-08:08:08<small>brontijd</small></td>
-<td>180 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>25 nov 2026</td>
-<td>
-08:12:34<small>brontijd</small></td>
-<td>105 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>23 nov 2026</td>
-<td>
-07:21:00<small>brontijd</small></td>
-<td>110 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>18 nov 2026</td>
-<td>
-08:08:42<small>brontijd</small></td>
-<td>150 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>16 nov 2026</td>
-<td>
-07:15:58<small>brontijd</small></td>
-<td>120 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>14 nov 2026</td>
-<td>
-08:19:35<small>brontijd</small></td>
-<td>120 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>12 nov 2026</td>
-<td>
-08:50:08<small>brontijd</small></td>
-<td>35 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>11 nov 2026</td>
-<td>
-08:04:28<small>brontijd</small></td>
-<td>125 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>9 nov 2026</td>
-<td>
-11:49:44<small>brontijd</small></td>
-<td>165 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>4 nov 2026</td>
-<td>
-08:07:14<small>brontijd</small></td>
-<td>135 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 okt 2026</td>
-<td>
-08:00:30<small>brontijd</small></td>
-<td>125 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>22 okt 2026</td>
-<td>
-07:13:53<small>brontijd</small></td>
-<td>30 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>21 okt 2026</td>
-<td>
-07:00:00<small>brontijd</small></td>
-<td>80 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>17 okt 2026</td>
-<td>
-07:02:24<small>brontijd</small></td>
-<td>65 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>15 okt 2026</td>
-<td>
-06:39:46<small>brontijd</small></td>
-<td>105 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>14 okt 2026</td>
-<td>
-08:48:33<small>brontijd</small></td>
-<td>95 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>12 okt 2026</td>
-<td>
-06:26:24<small>brontijd</small></td>
-<td>150 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>10 okt 2026</td>
-<td>
-07:48:13<small>brontijd</small></td>
-<td>165 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>1 okt 2026</td>
-<td>
-06:49:05<small>brontijd</small></td>
-<td>65 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>26 sep 2026</td>
-<td>
-07:14:33<small>brontijd</small></td>
-<td>85 kg</td>
-<td data-label="Wegingen">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-3875065ffb7c5b7a" tabindex="-1">
 <h3>Frederik Hendrikstraat 55</h3>
@@ -1022,252 +566,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · 105 kg · 1 weging
+<div data-history="../../../data/amsterdam/clusters/38/3875065ffb7c5b7a.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="27">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (27)</summary>
 
- · 07:17:11 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · 100 kg · 1 weging
+</details></div>
 
- · 08:02:53 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · 55 kg · 1 weging
-
- · 06:46:46 (brontijd)" class="hit boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 okt 2026 · 125 kg · 1 weging
-
- · 07:50:34 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · 60 kg · 1 weging
-
- · 06:29:02 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 okt 2026 · 85 kg · 1 weging
-
- · 08:51:08 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="15 okt 2026 · 25 kg · 1 weging
-
- · 06:42:08 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · 70 kg · 1 weging
-
- · 07:04:58 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · 60 kg · 1 weging
-
- · 06:57:02 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="22 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · 105 kg · 1 weging
-
- · 07:25:32 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · 105 kg · 1 weging
-
- · 07:57:20 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="31 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 nov 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 nov 2026 · 50 kg · 1 weging
-
- · 08:04:45 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="5 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 nov 2026 · 130 kg · 1 weging
-
- · 11:52:08 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · 80 kg · 1 weging
-
- · 08:01:35 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="12 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · 120 kg · 1 weging
-
- · 08:21:24 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · 230 kg · 1 weging
-
- · 07:19:47 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="17 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 nov 2026 · 95 kg · 1 weging
-
- · 08:06:16 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 nov 2026 · 100 kg · 1 weging
-
- · 08:09:42 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · 155 kg · 1 weging
-
- · 08:10:42 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · 60 kg · 1 weging
-
- · 08:28:26 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · 90 kg · 1 weging
-
- · 07:57:05 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="3 dec 2026 · 80 kg · 1 weging
-
- · 09:07:32 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 dec 2026 · 110 kg · 1 weging
-
- · 09:17:15 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="6 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 dec 2026 · 160 kg · 1 weging
-
- · 07:34:16 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="8 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 dec 2026 · 125 kg · 1 weging
-
- · 08:04:36 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="10 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · 120 kg · 1 weging
-
- · 09:22:12 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · 80 kg · 1 weging
-
- · 08:23:29 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="15 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (27)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>14 dec 2026</td>
-<td>
-08:23:29<small>brontijd</small></td>
-<td>80 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>12 dec 2026</td>
-<td>
-09:22:12<small>brontijd</small></td>
-<td>120 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>9 dec 2026</td>
-<td>
-08:04:36<small>brontijd</small></td>
-<td>125 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>7 dec 2026</td>
-<td>
-07:34:16<small>brontijd</small></td>
-<td>160 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>5 dec 2026</td>
-<td>
-09:17:15<small>brontijd</small></td>
-<td>110 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>3 dec 2026</td>
-<td>
-09:07:32<small>brontijd</small></td>
-<td>80 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>2 dec 2026</td>
-<td>
-07:57:05<small>brontijd</small></td>
-<td>90 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>30 nov 2026</td>
-<td>
-08:28:26<small>brontijd</small></td>
-<td>60 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 nov 2026</td>
-<td>
-08:10:42<small>brontijd</small></td>
-<td>155 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>25 nov 2026</td>
-<td>
-08:09:42<small>brontijd</small></td>
-<td>100 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>18 nov 2026</td>
-<td>
-08:06:16<small>brontijd</small></td>
-<td>95 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>16 nov 2026</td>
-<td>
-07:19:47<small>brontijd</small></td>
-<td>230 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>14 nov 2026</td>
-<td>
-08:21:24<small>brontijd</small></td>
-<td>120 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>11 nov 2026</td>
-<td>
-08:01:35<small>brontijd</small></td>
-<td>80 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>9 nov 2026</td>
-<td>
-11:52:08<small>brontijd</small></td>
-<td>130 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>4 nov 2026</td>
-<td>
-08:04:45<small>brontijd</small></td>
-<td>50 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 okt 2026</td>
-<td>
-07:57:20<small>brontijd</small></td>
-<td>105 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>26 okt 2026</td>
-<td>
-07:25:32<small>brontijd</small></td>
-<td>105 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>21 okt 2026</td>
-<td>
-06:57:02<small>brontijd</small></td>
-<td>60 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>17 okt 2026</td>
-<td>
-07:04:58<small>brontijd</small></td>
-<td>70 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>15 okt 2026</td>
-<td>
-06:42:08<small>brontijd</small></td>
-<td>25 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>14 okt 2026</td>
-<td>
-08:51:08<small>brontijd</small></td>
-<td>85 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>12 okt 2026</td>
-<td>
-06:29:02<small>brontijd</small></td>
-<td>60 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>10 okt 2026</td>
-<td>
-07:50:34<small>brontijd</small></td>
-<td>125 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>1 okt 2026</td>
-<td>
-06:46:46<small>brontijd</small></td>
-<td>55 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 sep 2026</td>
-<td>
-08:02:53<small>brontijd</small></td>
-<td>100 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>26 sep 2026</td>
-<td>
-07:17:11<small>brontijd</small></td>
-<td>105 kg</td>
-<td data-label="Wegingen">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 <section id="glas"><h2>Glas</h2>
@@ -1309,84 +614,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · 155 kg · 1 weging
+<div data-history="../../../data/amsterdam/clusters/72/72f2d9baa9b155dd.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="6">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (6)</summary>
 
- · 07:23:15 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="3 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · 60 kg · 1 weging
+</details></div>
 
- · 10:46:00 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="10 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 okt 2026 · 250 kg · 1 weging
-
- · 06:10:22 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="14 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · 190 kg · 1 weging
-
- · 08:31:03 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 okt 2026 · 110 kg · 1 weging
-
- · 08:30:54 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="31 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 nov 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · 300 kg · 1 weging
-
- · 06:24:19 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (6)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>3 nov 2026</td>
-<td>
-06:24:19<small>brontijd</small></td>
-<td>300 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>30 okt 2026</td>
-<td>
-08:30:54<small>brontijd</small></td>
-<td>110 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>17 okt 2026</td>
-<td>
-08:31:03<small>brontijd</small></td>
-<td>190 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>13 okt 2026</td>
-<td>
-06:10:22<small>brontijd</small></td>
-<td>250 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>9 okt 2026</td>
-<td>
-10:46:00<small>brontijd</small></td>
-<td>60 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>2 okt 2026</td>
-<td>
-07:23:15<small>brontijd</small></td>
-<td>155 kg</td>
-<td data-label="Wegingen">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-ba25b2f0180d59f3" tabindex="-1">
 <h3>Kostverlorenstraat 11</h3>
@@ -1421,52 +655,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 okt 2026 · 300 kg · 1 weging
+<div data-history="../../../data/amsterdam/clusters/ba/ba25b2f0180d59f3.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="2">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (2)</summary>
 
- · 06:13:19 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="14 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="31 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 nov 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · 340 kg · 1 weging
+</details></div>
 
- · 06:27:05 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="4 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (2)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>3 nov 2026</td>
-<td>
-06:27:05<small>brontijd</small></td>
-<td>340 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>13 okt 2026</td>
-<td>
-06:13:19<small>brontijd</small></td>
-<td>300 kg</td>
-<td data-label="Wegingen">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 <section id="textiel"><h2>Textiel</h2>
@@ -1508,84 +703,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · 710 kg · 2 wegingen
+<div data-history="../../../data/amsterdam/clusters/3c/3c034b7bf4fa5916.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="6">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (6)</summary>
 
- · 05:22:05, 05:22:54 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · 700 kg · 2 wegingen
+</details></div>
 
- · 05:18:14, 05:19:33 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · 630 kg · 2 wegingen
-
- · 06:51:57, 06:53:59 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · 310 kg · 1 weging
-
- · 10:07:07 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="31 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 nov 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 nov 2026 · 580 kg · 2 wegingen
-
- · 07:48:49, 07:50:28 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · 275 kg · 1 weging
-
- · 07:19:20 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="17 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (6)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>16 nov 2026</td>
-<td>
-07:19:20<small>brontijd</small></td>
-<td>275 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>9 nov 2026</td>
-<td>
-07:48:49, 07:50:28<small>brontijd</small></td>
-<td>580 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>19 okt 2026</td>
-<td>
-10:07:07<small>brontijd</small></td>
-<td>310 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>12 okt 2026</td>
-<td>
-06:51:57, 06:53:59<small>brontijd</small></td>
-<td>630 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>5 okt 2026</td>
-<td>
-05:18:14, 05:19:33<small>brontijd</small></td>
-<td>700 kg</td>
-<td data-label="Wegingen">2</td></tr>
-
-<tr><td>28 sep 2026</td>
-<td>
-05:22:05, 05:22:54<small>brontijd</small></td>
-<td>710 kg</td>
-<td data-label="Wegingen">2</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-1814e9bf86c55b6a" tabindex="-1">
 <h3>Kostverlorenstraat 11</h3>
@@ -1620,84 +744,13 @@
 </dl>
 
 
-
 <h4>Inzamelgeschiedenis · 90 dagen</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 sep</span>
-    
-    <span style="left:24.444444444444443%">okt</span>
-    
-    <span style="left:58.888888888888886%">nov</span>
-    
-    <span style="left:100%">21 dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 sep 2026 · 345 kg · 1 weging
+<div data-history="../../../data/amsterdam/clusters/18/1814e9bf86c55b6a.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="6">
+<small role="status">Voor de geschiedenis zijn JavaScript en een internetverbinding nodig.</small>
+<details class="records" hidden><summary>Inzamelregistraties (6)</summary>
 
- · 05:17:30 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="29 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 sep 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 okt 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 okt 2026 · 310 kg · 1 weging
+</details></div>
 
- · 05:13:29 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="6 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 okt 2026 · 10 kg · 1 weging
-
- · 06:59:50 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="13 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 okt 2026 · 5 kg · 1 weging
-
- · 10:01:36 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="20 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="31 okt 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 nov 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 nov 2026 · 195 kg · 1 weging
-
- · 07:55:29 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="10 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 nov 2026 · 890 kg · 1 weging
-
- · 07:23:39 (brontijd)" class="hit"></i><i aria-hidden="true" data-detail="17 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="22 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="23 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="24 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="25 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="26 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="27 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="28 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="29 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="30 nov 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="1 dec 2026 · Geen registratie" class="blank boundary"></i><i aria-hidden="true" data-detail="2 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="3 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="4 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="5 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="6 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="7 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="8 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="9 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="10 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="11 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="12 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="13 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="14 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="15 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="16 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="17 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="18 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="19 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="20 dec 2026 · Geen registratie" class="blank"></i><i aria-hidden="true" data-detail="21 dec 2026 · Gegevens onzeker" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Inzamelgeschiedenis">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Geregistreerd</span>
-    <span><i aria-hidden="true"></i>Geen registratie</span>
-    <span><i class="unknown" aria-hidden="true"></i>Onbekend</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Vorige dag">‹</button><output></output><button aria-label="Volgende dag">›</button></div>
-</div>
-<details class="records"><summary>Inzamelregistraties (6)</summary>
-
-<table><thead><tr><th>Datum</th><th>Tijd</th><th>Gewicht</th><th>Wegingen</th></tr></thead>
-<tbody>
-<tr><td>16 nov 2026</td>
-<td>
-07:23:39<small>brontijd</small></td>
-<td>890 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>9 nov 2026</td>
-<td>
-07:55:29<small>brontijd</small></td>
-<td>195 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>19 okt 2026</td>
-<td>
-10:01:36<small>brontijd</small></td>
-<td>5 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>12 okt 2026</td>
-<td>
-06:59:50<small>brontijd</small></td>
-<td>10 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>5 okt 2026</td>
-<td>
-05:13:29<small>brontijd</small></td>
-<td>310 kg</td>
-<td data-label="Wegingen">1</td></tr>
-
-<tr><td>28 sep 2026</td>
-<td>
-05:17:30<small>brontijd</small></td>
-<td>345 kg</td>
-<td data-label="Wegingen">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 
@@ -1952,5 +1005,5 @@
 <small>Gemeente Amsterdam · Afvalwijzer (CC BY)</small></article></section>
 
 
-</main><footer>Ontwikkeld en onderhouden door DO Lab B.V. · v0.5.3 · <a href="../../../nl/about/#privacy">Privacyverklaring</a> · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
+</main><footer>Ontwikkeld en onderhouden door DO Lab B.V. · v0.6.1 · <a href="../../../nl/about/#privacy">Privacyverklaring</a> · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
 <p>Dit is een onafhankelijk buurtinitiatief zonder band met de gemeente Amsterdam.</p></footer></body></html>

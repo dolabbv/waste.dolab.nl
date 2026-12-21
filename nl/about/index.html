@@ -6,19 +6,20 @@
 <!doctype html>
 <html lang="nl" data-format="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Over deze gids · Waste Status</title><meta name="description" content="Hoe Waste Status gemeentelijke schema’s en weeggegevens gebruikt.">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://waste.dolab.nl/nl/about/">
 <link rel="alternate" hreflang="en" href="https://waste.dolab.nl/en/about/"><link rel="alternate" hreflang="nl" href="https://waste.dolab.nl/nl/about/"><link rel="alternate" hreflang="x-default" href="https://waste.dolab.nl/en/about/">
-<link rel="stylesheet" href="../../assets/styles.css?v=6a5125d6373c">
-<script type="application/json" id="messages">{"ago": {"one": "{count} dag geleden", "other": "{count} dagen geleden"}, "estimate.expired": {"one": "Vorige schatting liep {count} dag geleden af", "other": "Vorige schatting liep {count} dagen geleden af"}, "fresh.current": "Gegevens actueel", "fresh.delayed": "Update vertraagd", "fresh.stale": "Gegevens mogelijk verouderd", "fresh.unknown": "Actualiteit onbekend", "phase.active": "Aanbiedperiode loopt", "phase.check": "Controleer het actuele schema. {phase}", "phase.expired": "Periode voorbij. Geen latere datum beschikbaar.", "phase.today": "Vandaag", "phase.upcoming": "Binnenkort", "search.empty": "Vul je postcode in.", "search.invalid": "Vul vier cijfers en twee letters in.", "search.label": "Postcode", "search.loading": "Zoeken\u2026", "search.noscript": "Schakel JavaScript in om op postcode te zoeken.", "search.open": "Bekijk de inzameling voor {code} \u2192", "search.other": "Deze postcode ligt in een andere stad. Bekijk de inzameling voor {code}.", "search.submit": "Zoeken", "search.unavailable": "Zoeken op postcode lukt nu niet. Probeer het opnieuw.", "search.unsupported": "Deze postcode is nog niet beschikbaar.", "ui.data_may_be_outdated": "Gegevens mogelijk verouderd", "ui.estimate_too_broad": "Schatting te ruim", "ui.estimated": "Geschat", "ui.today": "Vandaag", "ui.unknown": "Onbekend"}</script>
-<script defer src="../../assets/locale.js?v=6a5125d6373c"></script><script defer src="../../assets/app.js?v=6a5125d6373c"></script>
+<link rel="stylesheet" href="../../assets/css/styles.css?v=c3598bb0af85">
+<link rel="preload" href="../../locales/nl.json?v=c3598bb0af85" as="fetch" crossorigin id="messages">
+<script defer src="../../assets/js/locale.js?v=c3598bb0af85"></script><script defer src="../../assets/js/app.js?v=c3598bb0af85"></script>
+
 
 <!-- 100% privacy-first analytics -->
 <script data-detect-404="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 
 </head>
 <body><header><nav aria-label="Hoofdnavigatie">
-<a class="brand" aria-label="Waste Status" href="../../nl/"><span class="logo global"><img src="../../assets/ws.svg" alt=""></span><span>Waste Status</span></a>
+<a class="brand" aria-label="Waste Status" href="../../nl/"><span class="logo global"><img src="../../assets/brand/ws.svg" alt=""></span><span>Waste Status</span></a>
 
 <a href="../../nl/about/">Over</a>
 <div class="language-switch" translate="no">
@@ -34,8 +35,9 @@
 </div>
 </nav></header>
 <main>
+<p hidden role="alert" id="catalog-error">Zoeken op postcode lukt nu niet. Probeer het opnieuw.</p>
 
-<img class="about" src="../../assets/ws.svg" width="128" alt="Waste Status"><h1>Over deze gids</h1>
+<img class="about" src="../../assets/brand/ws.svg" width="128" alt="Waste Status"><h1>Over deze gids</h1>
 <p>Ophaalschema’s komen uit gemeentelijke open data. Registraties kunnen vertraagd of onvolledig zijn. Schattingen zijn geen officiële ophaaldagen. De vulgraad wordt niet gemeten.</p>
 <p>Loopafstanden zijn de mediaan van gemeentelijke routes. Zonder route tonen we de hemelsbrede afstand vanaf het postcodegebied. Lopen kan langer duren. Schattingen gebruiken tussenpozen tussen inzameldagen. Tijden zonder bekende tijdzone staan in brontijd.</p>
 <a href="https://api.data.amsterdam.nl/v1/docs/datasets/afvalwijzer.html">Afvalwijzer · CC BY</a> · <a href="https://api.data.amsterdam.nl/v1/docs/datasets/huishoudelijkafval.html">Huishoudelijk afval</a> · <a href="https://api.data.amsterdam.nl/v1/docs/datasets/bag.html">BAG</a>
@@ -49,5 +51,5 @@
 
 </section>
 
-</main><footer>Ontwikkeld en onderhouden door DO Lab B.V. · v0.5.3 · <a href="../../nl/about/#privacy">Privacyverklaring</a> · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
+</main><footer>Ontwikkeld en onderhouden door DO Lab B.V. · v0.6.1 · <a href="../../nl/about/#privacy">Privacyverklaring</a> · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
 <p>Dit is een onafhankelijk buurtinitiatief zonder band met de gemeente Amsterdam.</p></footer></body></html>

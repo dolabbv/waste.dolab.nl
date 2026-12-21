@@ -6,19 +6,20 @@
 <!doctype html>
 <html lang="en" data-format="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waste collection for 1058 AG in Amsterdam · Waste Status Amsterdam</title><meta name="description" content="Waste collection for 1058 AG in Amsterdam · Find nearby containers, see recent collections and check when to put out bulky waste.">
-<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://waste.dolab.nl/en/amsterdam/1058AG/">
 <link rel="alternate" hreflang="en" href="https://waste.dolab.nl/en/amsterdam/1058AG/"><link rel="alternate" hreflang="nl" href="https://waste.dolab.nl/nl/amsterdam/1058AG/"><link rel="alternate" hreflang="x-default" href="https://waste.dolab.nl/en/amsterdam/1058AG/">
-<link rel="stylesheet" href="../../../assets/styles.css?v=6a5125d6373c">
-<script type="application/json" id="messages">{"ago": {"one": "{count} day ago", "other": "{count} days ago"}, "estimate.expired": {"one": "Previous estimate ended {count} day ago", "other": "Previous estimate ended {count} days ago"}, "fresh.current": "Data up to date", "fresh.delayed": "Update delayed", "fresh.stale": "Data may be outdated", "fresh.unknown": "Update age unknown", "phase.active": "Disposal window open", "phase.check": "Check the latest schedule. {phase}", "phase.expired": "Window passed. No later date available.", "phase.today": "Today", "phase.upcoming": "Upcoming", "search.empty": "Enter your postcode.", "search.invalid": "Enter four digits and two letters.", "search.label": "Postcode", "search.loading": "Searching\u2026", "search.noscript": "Enable JavaScript to search by postcode.", "search.open": "View collections for {code} \u2192", "search.other": "This postcode is in another city. View collections for {code}.", "search.submit": "Find collections", "search.unavailable": "Postcode search is unavailable. Try again.", "search.unsupported": "We don\u2019t cover this postcode yet.", "ui.data_may_be_outdated": "Data may be outdated", "ui.estimate_too_broad": "Estimate too broad", "ui.estimated": "Estimated", "ui.today": "Today", "ui.unknown": "Unknown"}</script>
-<script defer src="../../../assets/locale.js?v=6a5125d6373c"></script><script defer src="../../../assets/app.js?v=6a5125d6373c"></script>
+<link rel="stylesheet" href="../../../assets/css/styles.css?v=c3598bb0af85">
+<link rel="preload" href="../../../locales/en.json?v=c3598bb0af85" as="fetch" crossorigin id="messages">
+<script defer src="../../../assets/js/locale.js?v=c3598bb0af85"></script><script defer src="../../../assets/js/app.js?v=c3598bb0af85"></script>
+<script defer src="../../../assets/js/dashboard.js?v=c3598bb0af85"></script>
 
 <!-- 100% privacy-first analytics -->
 <script data-detect-404="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 
 </head>
 <body><header><nav aria-label="Main navigation">
-<a class="brand" aria-label="Waste Status Amsterdam" href="../../../en/amsterdam/"><span class="logo"><img src="../../../assets/ws-amsterdam.svg" alt=""></span><span>Waste Status<small>Amsterdam</small></span></a>
+<a class="brand" aria-label="Waste Status Amsterdam" href="../../../en/amsterdam/"><span class="logo"><img src="../../../assets/brand/ws-amsterdam.svg" alt=""></span><span>Waste Status<small>Amsterdam</small></span></a>
 
 <a href="../../../en/about/">About</a>
 <div class="language-switch" translate="no">
@@ -34,6 +35,7 @@
 </div>
 </nav></header>
 <main>
+<p hidden role="alert" id="catalog-error">History unavailable. Reload the page to try again.</p>
 
 <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../../en/">Home</a> / <a href="../../../en/amsterdam/">Amsterdam</a> / <span aria-current="page">1058 AG</span><a href="../../../en/amsterdam/#code">Change postcode</a></nav>
 <div class="intro">
@@ -41,7 +43,7 @@
   <div class="stamp">
     <strong role="status" id="freshness" data-delay="30" data-stale="54"></strong>
     
-    <div>Updated <time id="sync" datetime="2026-12-21T11:46:22.399314+01:00">21 Dec 2026 · 11:46 CET</time></div>
+    <div>Updated <time id="sync" datetime="2026-12-21T14:56:43.369307+01:00">21 Dec 2026 · 14:56 CET</time></div>
     <div>Latest municipal record · 20 Dec 2026
       </div>
   </div>
@@ -208,6 +210,33 @@ Check your house number
 
 </div></section>
 
+
+<template id="timeline">
+<div class="calendar" hidden>
+  <div class="axis" aria-hidden="true">
+    <span style="left:0">23 Sept</span>
+    
+    <span style="left:24.444444444444443%">Oct</span>
+    
+    <span style="left:58.888888888888886%">Nov</span>
+    
+    <span style="left:100%">21 Dec</span>
+  </div>
+  <div class="track" style="--count:90">
+    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
+  </div>
+  <small class="legend">
+    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
+    <span><i aria-hidden="true"></i>No record</span>
+    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
+    <span><i class="revised" aria-hidden="true"></i>Corrected</span>
+  </small>
+  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
+</div>
+<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
+<tbody></tbody></table>
+</template>
+
 <section id="rest"><h2>Residual waste</h2>
 
 
@@ -246,172 +275,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · 370 kg · 1 weighing
+<div data-history="../../../data/amsterdam/clusters/2a/2a36266153f45d71.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="17">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (17)</summary>
 
- · 06:57:58 (source time)" class="hit"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Oct 2026 · 525 kg · 1 weighing
+</details></div>
 
- · 09:50:40 (source time)" class="hit"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · 275 kg · 1 weighing
-
- · 05:13:27 (source time)" class="hit"></i><i aria-hidden="true" data-detail="12 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · 495 kg · 1 weighing
-
- · 04:34:54 (source time)" class="hit"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · 420 kg · 1 weighing
-
- · 06:35:25 (source time)" class="hit"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · 490 kg · 1 weighing
-
- · 05:48:07 (source time)" class="hit"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · 310 kg · 1 weighing
-
- · 05:59:08 (source time)" class="hit"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · 440 kg · 1 weighing
-
- · 07:14:41 (source time)" class="hit"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Nov 2026 · 415 kg · 1 weighing
-
- · 06:01:21 (source time)" class="hit"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · 490 kg · 1 weighing
-
- · 06:21:12 (source time)" class="hit"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · 450 kg · 1 weighing
-
- · 06:41:03 (source time)" class="hit"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Nov 2026 · 490 kg · 1 weighing
-
- · 10:04:54 (source time)" class="hit"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · 315 kg · 1 weighing
-
- · 06:27:05 (source time)" class="hit boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · 490 kg · 1 weighing
-
- · 06:13:17 (source time)" class="hit"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · 400 kg · 1 weighing
-
- · 08:23:52 (source time)" class="hit"></i><i aria-hidden="true" data-detail="9 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · 130 kg · 1 weighing
-
- · 08:14:07 (source time)" class="hit"></i><i aria-hidden="true" data-detail="16 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Dec 2026 · 325 kg · 1 weighing
-
- · 06:20:34 (source time)" class="hit"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (17)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>18 Dec 2026</td>
-<td>
-06:20:34<small>source time</small></td>
-<td>325 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>15 Dec 2026</td>
-<td>
-08:14:07<small>source time</small></td>
-<td>130 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>8 Dec 2026</td>
-<td>
-08:23:52<small>source time</small></td>
-<td>400 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>4 Dec 2026</td>
-<td>
-06:13:17<small>source time</small></td>
-<td>490 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>1 Dec 2026</td>
-<td>
-06:27:05<small>source time</small></td>
-<td>315 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>27 Nov 2026</td>
-<td>
-10:04:54<small>source time</small></td>
-<td>490 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>24 Nov 2026</td>
-<td>
-06:41:03<small>source time</small></td>
-<td>450 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>20 Nov 2026</td>
-<td>
-06:21:12<small>source time</small></td>
-<td>490 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>13 Nov 2026</td>
-<td>
-06:01:21<small>source time</small></td>
-<td>415 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>10 Nov 2026</td>
-<td>
-07:14:41<small>source time</small></td>
-<td>440 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>6 Nov 2026</td>
-<td>
-05:59:08<small>source time</small></td>
-<td>310 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>30 Oct 2026</td>
-<td>
-05:48:07<small>source time</small></td>
-<td>490 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>23 Oct 2026</td>
-<td>
-06:35:25<small>source time</small></td>
-<td>420 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>18 Oct 2026</td>
-<td>
-04:34:54<small>source time</small></td>
-<td>495 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>11 Oct 2026</td>
-<td>
-05:13:27<small>source time</small></td>
-<td>275 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>9 Oct 2026</td>
-<td>
-09:50:40<small>source time</small></td>
-<td>525 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>4 Oct 2026</td>
-<td>
-06:57:58<small>source time</small></td>
-<td>370 kg</td>
-<td data-label="Weighings">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-9adfbdb9dc795313" tabindex="-1">
 <h3>Vosmaerstraat 12</h3>
@@ -445,84 +315,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · 995 kg · 1 weighing
+<div data-history="../../../data/amsterdam/clusters/9a/9adfbdb9dc795313.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="6">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (6)</summary>
 
- · 07:10:29 (source time)" class="hit"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · 455 kg · 1 weighing
+</details></div>
 
- · 07:30:24 (source time)" class="hit"></i><i aria-hidden="true" data-detail="9 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · 330 kg · 2 weighings
-
- · 09:29:47, 09:30:49 (source time)" class="hit"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · 740 kg · 1 weighing
-
- · 08:02:49 (source time)" class="hit"></i><i aria-hidden="true" data-detail="13 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · 290 kg · 2 weighings
-
- · 08:10:50, 08:11:53 (source time)" class="hit"></i><i aria-hidden="true" data-detail="27 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Dec 2026 · 125 kg · 1 weighing
-
- · 08:00:25 (source time)" class="hit"></i><i aria-hidden="true" data-detail="18 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (6)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>17 Dec 2026</td>
-<td>
-08:00:25<small>source time</small></td>
-<td>125 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>26 Nov 2026</td>
-<td>
-08:10:50, 08:11:53<small>source time</small></td>
-<td>290 kg</td>
-<td data-label="Weighings">2</td></tr>
-
-<tr><td>12 Nov 2026</td>
-<td>
-08:02:49<small>source time</small></td>
-<td>740 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>18 Oct 2026</td>
-<td>
-09:29:47, 09:30:49<small>source time</small></td>
-<td>330 kg</td>
-<td data-label="Weighings">2</td></tr>
-
-<tr><td>8 Oct 2026</td>
-<td>
-07:30:24<small>source time</small></td>
-<td>455 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>24 Sept 2026</td>
-<td>
-07:10:29<small>source time</small></td>
-<td>995 kg</td>
-<td data-label="Weighings">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 <section id="papier"><h2>Paper &amp; cardboard</h2>
@@ -563,92 +362,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Oct 2026 · 340 kg · 2 weighings
+<div data-history="../../../data/amsterdam/clusters/ba/bad238f8ba1c5197.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="7">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (7)</summary>
 
- · 05:22:49, 05:23:38 (source time)" class="hit"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · 85 kg · 1 weighing
+</details></div>
 
- · 07:23:48 (source time)" class="hit"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · 105 kg · 1 weighing
-
- · 08:48:48 (source time)" class="hit"></i><i aria-hidden="true" data-detail="28 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · 125 kg · 1 weighing
-
- · 09:16:59 (source time)" class="hit"></i><i aria-hidden="true" data-detail="18 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · 125 kg · 1 weighing
-
- · 10:44:29 (source time)" class="hit"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · 135 kg · 1 weighing
-
- · 08:54:19 (source time)" class="hit"></i><i aria-hidden="true" data-detail="9 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Dec 2026 · 105 kg · 1 weighing
-
- · 10:09:52 (source time)" class="hit"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (7)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>18 Dec 2026</td>
-<td>
-10:09:52<small>source time</small></td>
-<td>105 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>8 Dec 2026</td>
-<td>
-08:54:19<small>source time</small></td>
-<td>135 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>4 Dec 2026</td>
-<td>
-10:44:29<small>source time</small></td>
-<td>125 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>17 Nov 2026</td>
-<td>
-09:16:59<small>source time</small></td>
-<td>125 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>27 Oct 2026</td>
-<td>
-08:48:48<small>source time</small></td>
-<td>105 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>23 Oct 2026</td>
-<td>
-07:23:48<small>source time</small></td>
-<td>85 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>9 Oct 2026</td>
-<td>
-05:22:49, 05:23:38<small>source time</small></td>
-<td>340 kg</td>
-<td data-label="Weighings">2</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-b5ab2eaaff5753b9" tabindex="-1">
 <h3>Vosmaerstraat 12</h3>
@@ -682,68 +402,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Oct 2026 · 95 kg · 1 weighing
+<div data-history="../../../data/amsterdam/clusters/b5/b5ab2eaaff5753b9.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="4">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (4)</summary>
 
- · 06:43:16 (source time)" class="hit"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Nov 2026 · 145 kg · 1 weighing
+</details></div>
 
- · 07:50:50 (source time)" class="hit"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Dec 2026 · 120 kg · 1 weighing
-
- · 09:56:23 (source time)" class="hit"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Dec 2026 · 70 kg · 1 weighing
-
- · 07:00:54 (source time)" class="hit"></i><i aria-hidden="true" data-detail="17 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (4)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>16 Dec 2026</td>
-<td>
-07:00:54<small>source time</small></td>
-<td>70 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>9 Dec 2026</td>
-<td>
-09:56:23<small>source time</small></td>
-<td>120 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>18 Nov 2026</td>
-<td>
-07:50:50<small>source time</small></td>
-<td>145 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>28 Oct 2026</td>
-<td>
-06:43:16<small>source time</small></td>
-<td>95 kg</td>
-<td data-label="Weighings">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 <section id="glas"><h2>Glass</h2>
@@ -785,76 +450,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Oct 2026 · 330 kg · 1 weighing
+<div data-history="../../../data/amsterdam/clusters/b2/b2a7e54c1aad5f85.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="5">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (5)</summary>
 
- · 06:42:50 (source time)" class="hit"></i><i aria-hidden="true" data-detail="13 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · 465 kg · 1 weighing
+</details></div>
 
- · 09:24:29 (source time)" class="hit"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Nov 2026 · 710 kg · 1 weighing
-
- · 07:02:17 (source time)" class="hit"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · 740 kg · 1 weighing
-
- · 06:30:37 (source time)" class="hit"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Dec 2026 · 960 kg · 1 weighing
-
- · 06:54:00 (source time)" class="hit"></i><i aria-hidden="true" data-detail="17 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (5)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>16 Dec 2026</td>
-<td>
-06:54:00<small>source time</small></td>
-<td>960 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>2 Dec 2026</td>
-<td>
-06:30:37<small>source time</small></td>
-<td>740 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>18 Nov 2026</td>
-<td>
-07:02:17<small>source time</small></td>
-<td>710 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>3 Nov 2026</td>
-<td>
-09:24:29<small>source time</small></td>
-<td>465 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>12 Oct 2026</td>
-<td>
-06:42:50<small>source time</small></td>
-<td>330 kg</td>
-<td data-label="Weighings">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-d79f0fd4695e547f" tabindex="-1">
 <h3>J.J. Cremerplein 64</h3>
@@ -876,52 +478,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Oct 2026 · 285 kg · 1 weighing
+<div data-history="../../../data/amsterdam/clusters/d7/d79f0fd4695e547f.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="2">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (2)</summary>
 
- · 08:12:30 (source time)" class="hit"></i><i aria-hidden="true" data-detail="13 Oct 2026 · 45 kg · 1 weighing
+</details></div>
 
- · 05:54:54 (source time)" class="hit"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (2)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>13 Oct 2026</td>
-<td>
-05:54:54<small>source time</small></td>
-<td>45 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>12 Oct 2026</td>
-<td>
-08:12:30<small>source time</small></td>
-<td>285 kg</td>
-<td data-label="Weighings">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 <section id="textiel"><h2>Textiles</h2>
@@ -962,60 +525,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · 310 kg · 1 weighing
+<div data-history="../../../data/amsterdam/clusters/9b/9beeae561c60525c.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="3">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (3)</summary>
 
- · 05:34:30 (source time)" class="hit boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · 775 kg · 1 weighing
+</details></div>
 
- · 07:55:58 (source time)" class="hit"></i><i aria-hidden="true" data-detail="9 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · 40 kg · 1 weighing
-
- · 11:10:44 (source time)" class="hit"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (3)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>10 Nov 2026</td>
-<td>
-11:10:44<small>source time</small></td>
-<td>40 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>8 Oct 2026</td>
-<td>
-07:55:58<small>source time</small></td>
-<td>775 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>1 Oct 2026</td>
-<td>
-05:34:30<small>source time</small></td>
-<td>310 kg</td>
-<td data-label="Weighings">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 <article id="location-3ec6364b4b625212" tabindex="-1">
 <h3>Surinameplein 18</h3>
@@ -1037,52 +553,13 @@ Check your house number
 </dl>
 
 
-
 <h4>Collection history · 90 days</h4>
-<div class="calendar">
-  <div class="axis" aria-hidden="true">
-    <span style="left:0">23 Sept</span>
-    
-    <span style="left:24.444444444444443%">Oct</span>
-    
-    <span style="left:58.888888888888886%">Nov</span>
-    
-    <span style="left:100%">21 Dec</span>
-  </div>
-  <div class="track" style="--count:90">
-    <i aria-hidden="true" data-detail="23 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Sept 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Oct 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Oct 2026 · 160 kg · 1 weighing
+<div data-history="../../../data/amsterdam/clusters/3e/3ec6364b4b625212.json" data-start="2026-09-23" data-latest="2026-12-20" data-records="2">
+<small role="status">Detailed history requires JavaScript and a web connection.</small>
+<details class="records" hidden><summary>Collection records (2)</summary>
 
- · 04:59:10 (source time)" class="hit"></i><i aria-hidden="true" data-detail="9 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="31 Oct 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Nov 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Nov 2026 · 180 kg · 1 weighing
+</details></div>
 
- · 08:35:04 (source time)" class="hit"></i><i aria-hidden="true" data-detail="18 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="22 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="23 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="24 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="25 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="26 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="27 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="28 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="29 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="30 Nov 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="1 Dec 2026 · No record" class="blank boundary"></i><i aria-hidden="true" data-detail="2 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="3 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="4 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="5 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="6 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="7 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="8 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="9 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="10 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="11 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="12 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="13 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="14 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="15 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="16 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="17 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="18 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="19 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="20 Dec 2026 · No record" class="blank"></i><i aria-hidden="true" data-detail="21 Dec 2026 · Coverage unknown" class="unknown"></i>
-    <input hidden type="range" min="0" max="89" value="89" aria-label="Collection history">
-  </div>
-  <small class="legend">
-    <span><i class="hit" aria-hidden="true"></i>Recorded</span>
-    <span><i aria-hidden="true"></i>No record</span>
-    <span><i class="unknown" aria-hidden="true"></i>Unknown</span>
-    
-  </small>
-  <div hidden class="inspect"><button aria-label="Previous day">‹</button><output></output><button aria-label="Next day">›</button></div>
-</div>
-<details class="records"><summary>Collection records (2)</summary>
-
-<table><thead><tr><th>Date</th><th>Time</th><th>Weight</th><th>Weighings</th></tr></thead>
-<tbody>
-<tr><td>17 Nov 2026</td>
-<td>
-08:35:04<small>source time</small></td>
-<td>180 kg</td>
-<td data-label="Weighings">1</td></tr>
-
-<tr><td>8 Oct 2026</td>
-<td>
-04:59:10<small>source time</small></td>
-<td>160 kg</td>
-<td data-label="Weighings">1</td></tr>
-</tbody></table>
-
-</details>
 </article>
 </div></section>
 
@@ -1691,5 +1168,5 @@ Check your house number
 <small>Gemeente Amsterdam · Afvalwijzer (CC BY)</small></article></section>
 
 
-</main><footer>Developed and maintained by DO Lab B.V. · v0.5.3 · <a href="../../../en/about/#privacy">Privacy notice</a> · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
+</main><footer>Developed and maintained by DO Lab B.V. · v0.6.1 · <a href="../../../en/about/#privacy">Privacy notice</a> · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
 <p>This is an independent community initiative and is not affiliated with Gemeente Amsterdam.</p></footer></body></html>
