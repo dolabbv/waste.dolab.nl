@@ -11,7 +11,12 @@
 <link rel="alternate" hreflang="en" href="https://waste.dolab.nl/en/about/"><link rel="alternate" hreflang="nl" href="https://waste.dolab.nl/nl/about/"><link rel="alternate" hreflang="x-default" href="https://waste.dolab.nl/en/about/">
 <link rel="stylesheet" href="../../assets/styles.css?v=6a5125d6373c">
 <script type="application/json" id="messages">{"ago": {"one": "{count} day ago", "other": "{count} days ago"}, "estimate.expired": {"one": "Previous estimate ended {count} day ago", "other": "Previous estimate ended {count} days ago"}, "fresh.current": "Data up to date", "fresh.delayed": "Update delayed", "fresh.stale": "Data may be outdated", "fresh.unknown": "Update age unknown", "phase.active": "Disposal window open", "phase.check": "Check the latest schedule. {phase}", "phase.expired": "Window passed. No later date available.", "phase.today": "Today", "phase.upcoming": "Upcoming", "search.empty": "Enter your postcode.", "search.invalid": "Enter four digits and two letters.", "search.label": "Postcode", "search.loading": "Searching\u2026", "search.noscript": "Enable JavaScript to search by postcode.", "search.open": "View collections for {code} \u2192", "search.other": "This postcode is in another city. View collections for {code}.", "search.submit": "Find collections", "search.unavailable": "Postcode search is unavailable. Try again.", "search.unsupported": "We don\u2019t cover this postcode yet.", "ui.data_may_be_outdated": "Data may be outdated", "ui.estimate_too_broad": "Estimate too broad", "ui.estimated": "Estimated", "ui.today": "Today", "ui.unknown": "Unknown"}</script>
-<script defer src="../../assets/locale.js?v=6a5125d6373c"></script><script defer src="../../assets/app.js?v=6a5125d6373c"></script></head>
+<script defer src="../../assets/locale.js?v=6a5125d6373c"></script><script defer src="../../assets/app.js?v=6a5125d6373c"></script>
+
+<!-- 100% privacy-first analytics -->
+<script data-detect-404="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+
+</head>
 <body><header><nav aria-label="Main navigation">
 <a class="brand" aria-label="Waste Status" href="../../en/"><span class="logo global"><img src="../../assets/ws.svg" alt=""></span><span>Waste Status</span></a>
 
@@ -34,6 +39,15 @@
 <p>Official collection schedules are sourced from municipal open data. Recorded container collections may be delayed or incomplete. Estimated collection dates are not official municipal schedules. Container fullness is not measured.</p>
 <p>Walking distances use the median of municipal routes. Where routes are missing we show straight-line distances from the postcode area. Actual walks may be longer. Estimates use intervals between collection days. Times without a verified time zone use the source clock.</p>
 <a href="https://api.data.amsterdam.nl/v1/docs/datasets/afvalwijzer.html">Afvalwijzer · CC BY</a> · <a href="https://api.data.amsterdam.nl/v1/docs/datasets/huishoudelijkafval.html">Huishoudelijk afval</a> · <a href="https://api.data.amsterdam.nl/v1/docs/datasets/bag.html">BAG</a>
+<section aria-labelledby="privacy">
+<h2 id="privacy">Privacy notice</h2>
+<p>Your browser looks up the postcode locally. Opening a dashboard puts its postcode in the page address. Selecting a house number only changes what you see on this page. We do not save or send your selection.</p>
+<p>When you choose a language, we remember it in your browser’s local storage. Clear the site data in your browser to remove this preference.</p>
 
-</main><footer>Developed and maintained by DO Lab B.V. · v0.5.1 · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
+<p>We use Simple Analytics to count page views and detect missing pages. It records page paths, which can include a postcode, and may request a missing page again to confirm the error. It excludes visits when your browser sends Do Not Track. <a href="https://docs.simpleanalytics.com/what-we-collect">What Simple Analytics collects</a></p>
+<p>GitHub Pages hosts this site and logs IP addresses for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
+
+</section>
+
+</main><footer>Developed and maintained by DO Lab B.V. · v0.5.3 · <a href="../../en/about/#privacy">Privacy notice</a> · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
 <p>This is an independent community initiative and is not affiliated with Gemeente Amsterdam.</p></footer></body></html>
