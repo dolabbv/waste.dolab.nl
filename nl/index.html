@@ -1,0 +1,47 @@
+
+
+
+
+
+<!doctype html>
+<html lang="nl" data-format="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afvalinzameling bij jou in de buurt · Waste Status</title><meta name="description" content="Afvalinzameling bij jou in de buurt · Vind containers, bekijk recente inzamelingen en zie wanneer je grof afval buiten mag zetten.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://waste.dolab.nl/nl/">
+<link rel="alternate" hreflang="en" href="https://waste.dolab.nl/en/"><link rel="alternate" hreflang="nl" href="https://waste.dolab.nl/nl/"><link rel="alternate" hreflang="x-default" href="https://waste.dolab.nl/">
+<link rel="stylesheet" href="../assets/styles.css?v=6a5125d6373c">
+<script type="application/json" id="messages">{"ago": {"one": "{count} dag geleden", "other": "{count} dagen geleden"}, "estimate.expired": {"one": "Vorige schatting liep {count} dag geleden af", "other": "Vorige schatting liep {count} dagen geleden af"}, "fresh.current": "Gegevens actueel", "fresh.delayed": "Update vertraagd", "fresh.stale": "Gegevens mogelijk verouderd", "fresh.unknown": "Actualiteit onbekend", "phase.active": "Aanbiedperiode loopt", "phase.check": "Controleer het actuele schema. {phase}", "phase.expired": "Periode voorbij. Geen latere datum beschikbaar.", "phase.today": "Vandaag", "phase.upcoming": "Binnenkort", "search.empty": "Vul je postcode in.", "search.invalid": "Vul vier cijfers en twee letters in.", "search.label": "Postcode", "search.loading": "Zoeken\u2026", "search.noscript": "Schakel JavaScript in om op postcode te zoeken.", "search.open": "Bekijk de inzameling voor {code} \u2192", "search.other": "Deze postcode ligt in een andere stad. Bekijk de inzameling voor {code}.", "search.submit": "Zoeken", "search.unavailable": "Zoeken op postcode lukt nu niet. Probeer het opnieuw.", "search.unsupported": "Deze postcode is nog niet beschikbaar.", "ui.data_may_be_outdated": "Gegevens mogelijk verouderd", "ui.estimate_too_broad": "Schatting te ruim", "ui.estimated": "Geschat", "ui.today": "Vandaag", "ui.unknown": "Onbekend"}</script>
+<script defer src="../assets/locale.js?v=6a5125d6373c"></script><script defer src="../assets/app.js?v=6a5125d6373c"></script></head>
+<body><header><nav aria-label="Hoofdnavigatie">
+<a class="brand" aria-label="Waste Status" href="../nl/"><span class="logo global"><img src="../assets/ws.svg" alt=""></span><span>Waste Status</span></a>
+
+<a href="../nl/about/">Over</a>
+<div class="language-switch" translate="no">
+<button hidden type="button" class="languages" aria-controls="language-options" aria-expanded="false"
+        aria-label="Taal · Nederlands" title="Nederlands">Nederlands</button>
+<ul id="language-options">
+
+<li><a data-language="en" href="../en/" lang="en" hreflang="en" >English</a></li>
+
+<li><a data-language="nl" href="../nl/" lang="nl" hreflang="nl" aria-current="page">Nederlands</a></li>
+
+</ul>
+</div>
+</nav></header>
+<main>
+
+<section class="hero global"><div><h1>Afvalinzameling bij jou in de buurt</h1>
+<p>Vind containers, bekijk recente inzamelingen en zie wanneer je grof afval buiten mag zetten.</p>
+
+<form hidden data-count="3" data-index="../data/postcodes.json" data-city="" data-routes="{&#34;amsterdam&#34;: &#34;../nl/amsterdam/&#34;}">
+<label for="code">Postcode</label><div><input id="code" aria-describedby="search-message" autocomplete="postal-code" placeholder="1011 PN" spellcheck="false"><button type="submit">Zoeken →</button></div>
+<p role="alert" id="search-message" hidden></p></form>
+<noscript>Schakel JavaScript in om op postcode te zoeken.</noscript></div>
+</section>
+
+<h2>Beschikbare steden</h2>
+<div class="cities"><a class="entry" href="../nl/amsterdam/"><span class="logo"><img src="../assets/ws-amsterdam.svg" alt=""></span>Amsterdam <span aria-hidden="true">→</span></a></div>
+
+
+</main><footer>Ontwikkeld en onderhouden door DO Lab B.V. · v0.5.1 · <a href="https://api.data.amsterdam.nl/v1/docs/">Gemeente Amsterdam Open Data</a>
+<p>Dit is een onafhankelijk buurtinitiatief zonder band met de gemeente Amsterdam.</p></footer></body></html>
