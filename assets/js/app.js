@@ -34,7 +34,10 @@ function estimate(today, end, stale, wide) {
 }
 
 function phase(entry, now, today) {
-  if (!entry.end) return entry.day < today ? "expired" : entry.day === today ? "today" : "upcoming";
+  if (!entry.end) {
+    const day = entry.day || entry.listDate;
+    return day < today ? "expired" : day === today ? "today" : "upcoming";
+  }
   if (now >= Date.parse(entry.end)) return "expired";
   return now >= Date.parse(entry.start) ? "active" : "upcoming";
 }
@@ -56,22 +59,33 @@ function updateDates(now, stale) {
     const original = el.parentElement.querySelector("[data-original]");
     if (original) original.hidden = !reason;
   }
+}
+
+// Expiration does not depend on the browser translation catalog.
+function updateSchedules(now, stale) {
+  const today = localDate.format(now);
   for (const el of document.querySelectorAll("[data-notice]")) {
     el.hidden = !noticeVisible(today, el.dataset.from, el.dataset.until);
   }
   for (const el of document.querySelectorAll("[data-list-date]")) {
-    el.hidden = el.dataset.listDate < today;
+    el.hidden = phase(el.dataset, now, today) === "expired";
   }
   for (const list of document.querySelectorAll("details[data-dates]")) {
     list.hidden = !list.querySelector("[data-list-date]:not([hidden])");
   }
   for (const group of document.querySelectorAll("[data-schedule]")) {
     const entries = [...group.querySelectorAll("[data-day]")];
-    const current = entries.find(el => phase(el.dataset, now, today) !== "expired") || entries.at(-1);
+    const current = entries.find(el => phase(el.dataset, now, today) !== "expired");
     for (const el of entries) el.hidden = el !== current;
+    group.querySelector("[data-ended]").hidden = Boolean(current);
+    const status = group.querySelector("[data-phase]");
+    if (!current || !messages["phase.check"]) {
+      status.textContent = "";
+      continue;
+    }
     const state = phase(current.dataset, now, today);
     const label = t("phase." + state);
-    group.querySelector("[data-phase]").textContent = stale ? t("phase.check", {phase:label}) : label;
+    status.textContent = stale ? t("phase.check", {phase:label}) : label;
   }
 }
 
@@ -101,21 +115,25 @@ const catalogReady = catalog?.href
 catalogReady.catch(showCatalogError);
 
 const badge = document.querySelector("#freshness");
-if (badge) catalogReady.then(() => {
+if (badge) {
   const sync = Date.parse(document.querySelector("#sync").dateTime);
   let timer;
   function refresh() {
     const now = Date.now();
     const state = freshness((now - sync) / 3600000, Number(badge.dataset.delay), Number(badge.dataset.stale));
-    updateDates(now, state === "stale" || state === "unknown");
+    const stale = state === "stale" || state === "unknown";
     clearTimeout(timer);
     timer = setTimeout(refresh, 60000 - now % 60000);
+    updateSchedules(now, stale);
+    if (!messages["fresh.current"]) return;
+    updateDates(now, stale);
     if (badge.dataset.state !== state) {
       badge.dataset.state = state;
       badge.textContent = t("fresh." + state);
     }
   }
   refresh();
+  catalogReady.then(refresh).catch(showCatalogError);
   window.addEventListener("pageshow", refresh);
   document.addEventListener("visibilitychange", refresh);
-}).catch(showCatalogError);
+}

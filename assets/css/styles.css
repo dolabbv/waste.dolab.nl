@@ -212,3 +212,10 @@ a.sa-credit svg {
 @supports (height: 1cap) {
   a.sa-credit svg { height: 1.305714cap !important; vertical-align: -0.285714cap !important; }
 }
+#picker p{flex-basis:100%;margin:0}
+#picker:not([hidden]) + #variants [data-variant]:not([data-selected]),
+#picker:not([hidden]) + #variants .address-fallback{display:none}
+h4.address-fallback{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.cards .links{row-gap:0}
+h4.address-fallback span,.cards .links a{white-space:nowrap}
+details[data-dates]:not(:has([data-list-date]:not([hidden]))){display:none}

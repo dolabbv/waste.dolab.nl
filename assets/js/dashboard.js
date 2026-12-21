@@ -1,14 +1,24 @@
-const number = document.querySelector("#number");
-if (number) {
-  const groups = document.querySelectorAll("[data-variant]");
+// Only commit the enhanced view after every option has a matching group
+// and the listener is attached. Removing one marker restores all labels.
+function enhanceAddresses() {
+  const picker = document.querySelector("#picker");
+  if (!picker) return;
+  const number = picker.querySelector("select");
+  const groups = [...document.querySelectorAll("#variants [data-variant]")];
+  const values = new Set([...number.options].map(option => option.value).filter(Boolean));
+  if (!values.size || values.size !== groups.length ||
+      groups.some(group => !values.has(group.dataset.variant))) return;
   function selectGroup() {
-    for (const group of groups) group.hidden = group.dataset.variant !== number.value;
+    for (const group of groups) {
+      group.toggleAttribute("data-selected", group.dataset.variant === number.value);
+    }
   }
   number.value = "";
   number.addEventListener("change", selectGroup);
   selectGroup();
-  document.querySelector("#picker").hidden = false;
+  picker.hidden = false;
 }
+
 function enableInspection(calendar) {
   const days = [...calendar.querySelectorAll("[data-detail]")];
   const slider = calendar.querySelector("input");
@@ -118,6 +128,12 @@ async function drawHistory(panel) {
   details.hidden = false;
   panel.querySelector("[role=status]").hidden = true;
 }
+
+// A broken selector must not affect history or hide the static instructions.
+catalogReady.then(enhanceAddresses).catch(() => {
+  const picker = document.querySelector("#picker");
+  if (picker) picker.hidden = true;
+});
 
 catalogReady.then(() => {
   for (const panel of document.querySelectorAll("[data-history]")) {
