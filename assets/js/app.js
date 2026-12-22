@@ -50,7 +50,7 @@ function updateDates(now, stale) {
   const today = localDate.format(now);
   for (const el of document.querySelectorAll("[data-age]")) {
     const days = calendarDays(today, el.dataset.age);
-    el.textContent = days < 0 ? "" : days === 0 ? el.dataset.today : ago(days);
+    el.textContent = days < 0 ? "" : ago(days);
   }
   for (const el of document.querySelectorAll("[data-estimate]")) {
     const reason = estimate(today, el.dataset.through, stale, el.dataset.wide === "1");
@@ -110,7 +110,16 @@ function showCatalogError() {
 
 const catalog = document.querySelector("#messages");
 const catalogReady = catalog?.href
-  ? loadMessages(catalog.href).then(data => Object.assign(messages, data))
+  ? loadMessages(catalog.href).then(data => {
+      // Install a catalog only after all temporal labels can be evaluated.
+      const keys = ["ui.today", "estimate.active", "estimate.unavailable", "ui.estimated",
+        "ui.estimate_too_broad", "ui.data_may_be_outdated", "phase.check", "phase.today",
+        "phase.upcoming", "phase.active", "fresh.current", "fresh.delayed", "fresh.stale", "fresh.unknown"];
+      if (!data || keys.some(k => typeof data[k] !== "string" || !data[k].trim()) ||
+          ["ago", "estimate.expired"].some(k => plurals.resolvedOptions().pluralCategories
+            .some(form => typeof data[k]?.[form] !== "string"))) throw Error("Incomplete catalog");
+      return Object.assign(messages, data);
+    })
   : Promise.resolve(messages);
 catalogReady.catch(showCatalogError);
 
@@ -127,6 +136,7 @@ if (badge) {
     updateSchedules(now, stale);
     if (!messages["fresh.current"]) return;
     updateDates(now, stale);
+    document.querySelector("#as-of")?.remove();
     if (badge.dataset.state !== state) {
       badge.dataset.state = state;
       badge.textContent = t("fresh." + state);

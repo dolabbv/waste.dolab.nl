@@ -29,7 +29,7 @@ async function loadPostcodes(url) {
 }
 
 const search = document.querySelector("form");
-if (search) catalogReady.then(() => {
+if (search && typeof catalogReady !== "undefined") catalogReady.then(() => {
   search.hidden = false;
   const field = search.querySelector("input");
   const error = search.querySelector("[role=alert]");

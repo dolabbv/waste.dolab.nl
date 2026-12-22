@@ -42,7 +42,7 @@ function enableInspection(calendar) {
 }
 
 // Dates are civil labels. Formatting in UTC keeps them stable across DST and time zones.
-const historyDate = new Intl.DateTimeFormat(locale, {
+const historyDate = new Intl.DateTimeFormat(document.documentElement.dataset.format, {
   day:"numeric", month:"short", year:"numeric", timeZone:"UTC"
 });
 function cell(row, text) {
@@ -130,12 +130,12 @@ async function drawHistory(panel) {
 }
 
 // A broken selector must not affect history or hide the static instructions.
-catalogReady.then(enhanceAddresses).catch(() => {
+if (typeof catalogReady !== "undefined") catalogReady.then(enhanceAddresses).catch(() => {
   const picker = document.querySelector("#picker");
   if (picker) picker.hidden = true;
 });
 
-catalogReady.then(() => {
+if (typeof catalogReady !== "undefined") catalogReady.then(() => {
   for (const panel of document.querySelectorAll("[data-history]")) {
     if (location.protocol === "file:") continue;
     drawHistory(panel).catch(() => {
