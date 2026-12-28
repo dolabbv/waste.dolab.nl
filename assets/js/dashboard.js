@@ -80,20 +80,23 @@ function recordedDay(day, table, label) {
     day.revised && t("ui.record_corrected")].filter(Boolean).join(" · ");
 }
 
-async function drawHistory(panel) {
+async function drawHistory(panel, supplied) {
   const {history, start, latest, records} = panel.dataset;
   const fragment = document.querySelector("#timeline").content.cloneNode(true);
   const calendar = fragment.querySelector(".calendar");
   const track = calendar.querySelector(".track");
   const slider = track.querySelector("input");
   slider.setAttribute("aria-label", panel.dataset.label);
+  let data=supplied;
+  if (!data) {
   const url = new URL(history, document.baseURI);
   url.searchParams.set("from", start);
   const response = await fetch(url, {
     mode:"same-origin", redirect:"error", cache:"no-cache", signal:AbortSignal.timeout(12000)
   });
   if (!response.ok) throw Error();
-  const data = await response.json();
+  data = await response.json();
+  }
   if (data.schema_version !== 2 || data.start !== start ||
       data.anchor !== panel.closest("article").id ||
       data.days !== Number(slider.max)+1 || data.records.length !== Number(records)) throw Error();
@@ -136,6 +139,7 @@ if (typeof catalogReady !== "undefined") catalogReady.then(enhanceAddresses).cat
 });
 
 if (typeof catalogReady !== "undefined") catalogReady.then(() => {
+  if (document.querySelector("#shared")) return;
   for (const panel of document.querySelectorAll("[data-history]")) {
     if (location.protocol === "file:") continue;
     drawHistory(panel).catch(() => {

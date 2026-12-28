@@ -144,6 +144,7 @@ if (badge) {
   }
   refresh();
   catalogReady.then(refresh).catch(showCatalogError);
+  window.addEventListener("dashboardready", refresh);
   window.addEventListener("pageshow", refresh);
   document.addEventListener("visibilitychange", refresh);
 }
